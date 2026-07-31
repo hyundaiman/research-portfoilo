@@ -1,6 +1,8 @@
 #!/bin/bash
-# Compile upf_proxy.c and attach it as an eBPF TC filter on an interface.
-# upf_proxy.c itself must be placed in ~/eBPF separately (not included in this repo).
+# Compile the eBPF source and attach it as a TC filter on an interface.
+# The source is included at ../src/gtpu_pass.c (referred to as upf_proxy.c
+# in the original slides/scripts) — copy it into ~/eBPF before running this,
+# or adjust the filename below to match.
 #
 # Choosing the interface:
 # - Interface for TNT to process uplink (UE -> internet) traffic -> the one connected to UERANSIM

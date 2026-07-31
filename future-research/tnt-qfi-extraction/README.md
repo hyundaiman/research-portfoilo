@@ -18,10 +18,10 @@ An experiment applying the UPF Proxy (`upf_proxy.c`) as an eBPF/TC filter on net
 
 ## Files
 
-- [`code/scripts/`](./code/scripts) — eBPF toolchain install, upf_proxy.c compile/apply, verification commands, extended-scenario netplan configuration
+- [`code/src/gtpu_pass.c`](./code/src/gtpu_pass.c) — the actual eBPF/TC source: parses the outer GTP-U header, extracts TEID/QFI, locates the inner IPv4/IPv6 header, and rewrites the outer UDP source port based on policy
+- [`code/scripts/`](./code/scripts) — eBPF toolchain install, compile/apply, verification commands, extended-scenario netplan configuration
 - [`code/slides/`](./code/slides) — original slides (environment diagrams, per-VM configuration screenshots)
 
 ## Not Yet Included
 
-- The `upf_proxy.c` source code itself (the slides only cover usage, not the source — add it under `code/src/` if available)
 - Code for actually installing QFI/port-based routing rules on ONOS (planned, not yet implemented)
