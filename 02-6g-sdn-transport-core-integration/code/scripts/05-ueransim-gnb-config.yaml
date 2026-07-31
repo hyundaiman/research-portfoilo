@@ -1,0 +1,9 @@
+# ~/UERANSIM/config/open5gs-gnb.yaml
+# gNodeB - AMF connection settings (practice-stage example IPs;
+# use the IPs from vm-ip-config.md in actual deployment)
+
+ngapIp: 192.168.19.12   # gNB's own IP (VM2)
+gtpIp: 192.168.19.12    # gNB's own IP (VM2)
+
+amfConfigs:
+  - address: 192.168.19.11   # AMF (Core) IP (VM4)

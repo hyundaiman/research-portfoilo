@@ -44,6 +44,12 @@ Open5GS, UERANSIM, ONOS, Mininet, OpenFlow, GTP tunneling, tcpdump/BPF, Groq API
 |----------|--------------|--------|
 | TNT (Transport Network Translator) | eBPF-based QFI extraction from GTP-U packets; testing SDN-integrated extended scenarios | [`future-research/tnt-qfi-extraction`](./future-research/tnt-qfi-extraction) |
 
+## Background Research
+
+| Topic | Description | Folder |
+|-------|--------------|--------|
+| Emu5GNet | Exploratory reading on an existing open-source 5G/SDN/edge-computing emulation framework (not the author's own testbed) | [`background-research/emu5gnet`](./background-research/emu5gnet) |
+
 ## Funding
 
 This research was supported by the National Research Foundation of Korea (NRF), funded by the Korean government (MSIT) (No. RS-2025-00558169).

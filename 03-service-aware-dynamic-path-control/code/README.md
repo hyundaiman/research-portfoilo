@@ -1,9 +1,12 @@
-# 코드 (추가 예정)
+# Code (to be added)
 
-이 폴더에는 이 논문의 실제 구현 코드가 들어갑니다. 예:
-- Open5GS / UERANSIM 설정 파일
-- ONOS 앱 / OpenFlow 플로우 룰 설치 스크립트
-- Mininet 토폴로지 정의 스크립트
-- (4편의 경우) LLM 에이전트 프롬프트 및 연동 코드
+This folder will hold the implementation code for this paper, e.g.:
+- tcpdump/BPF-based SYN packet detection and service classification script
+- Python application for ONOS REST API-based path decision logic
+- Make-Before-Break seamless flow migration script
 
-현재는 논문 PDF만 반영되어 있으며, 코드는 추후 정리해 추가할 예정입니다.
+## Reference
+
+[`slides/testbed-status-and-experiments.pptx`](./slides) — a broader status/planning document covering the full 5-VM testbed: what's currently possible (traffic generation, RTT/throughput measurement, path tracing, packet capture), experiment scenarios (path comparison, congestion simulation, GTP overhead measurement), current implementation status (done / in progress / not yet done), and extension ideas (QFI-based automatic routing — later explored in [`future-research/tnt-qfi-extraction`](../../future-research/tnt-qfi-extraction)).
+
+Currently only the paper PDF and this reference deck are included; the actual implementation code will be organized and added later.

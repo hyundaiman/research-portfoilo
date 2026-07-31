@@ -1,9 +1,20 @@
-# 코드 (추가 예정)
+# Code & Configuration (Winter Paper)
 
-이 폴더에는 이 논문의 실제 구현 코드가 들어갑니다. 예:
-- Open5GS / UERANSIM 설정 파일
-- ONOS 앱 / OpenFlow 플로우 룰 설치 스크립트
-- Mininet 토폴로지 정의 스크립트
-- (4편의 경우) LLM 에이전트 프롬프트 및 연동 코드
+Configuration and commands used to build this paper's 5-VM testbed (UE/gNB via UERANSIM, Core via Open5GS, SDN backhaul via ONOS/Mininet).
 
-현재는 논문 PDF만 반영되어 있으며, 코드는 추후 정리해 추가할 예정입니다.
+## Contents
+
+| File | Description |
+|------|--------------|
+| [`vm-ip-config.md`](./vm-ip-config.md) | VM roles and IP address table for the actual paper architecture |
+| [`scripts/01-node1-5gcore-netplan.sh`](./scripts/01-node1-5gcore-netplan.sh) | Static IP setup for the 5G Core VM (netplan) |
+| [`scripts/02-node2-ran-netplan.sh`](./scripts/02-node2-ran-netplan.sh) | Static IP setup for the UE/gNB VM (netplan) |
+| [`scripts/03-mongodb-install.sh`](./scripts/03-mongodb-install.sh) | Installing MongoDB 4.4, used by Open5GS |
+| [`scripts/04-open5gs-core-config.md`](./scripts/04-open5gs-core-config.md) | Open5GS AMF/UPF configuration, UE registration via WebUI |
+| [`scripts/05-ueransim-gnb-config.yaml`](./scripts/05-ueransim-gnb-config.yaml) | UERANSIM gNB - AMF connection settings |
+| [`slides/`](./slides) | Original study/practice slides (screenshots for details not captured in text) |
+
+## Not Yet Included
+
+- **SDN backhaul (ONOS + Mininet diamond topology) setup scripts**: the VM5 portion of the paper (ONOS controller + 4-switch backhaul) hasn't been organized into code yet. If you have the ONOS app activation / Mininet topology definition scripts, add them here.
+- **VM3 (L3 router + network emulator) configuration**: routing/emulation settings linking the UE/gNB segment and the Core segment. See `01-icoin-converged-transport-core-testbed/code/` for a similar App1-r1-App2 structure to build on.

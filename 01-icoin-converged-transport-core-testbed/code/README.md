@@ -1,9 +1,15 @@
-# 코드 (추가 예정)
+# Code & Configuration (ICOIN Paper)
 
-이 폴더에는 이 논문의 실제 구현 코드가 들어갑니다. 예:
-- Open5GS / UERANSIM 설정 파일
-- ONOS 앱 / OpenFlow 플로우 룰 설치 스크립트
-- Mininet 토폴로지 정의 스크립트
-- (4편의 경우) LLM 에이전트 프롬프트 및 연동 코드
+Setup notes and configuration for the 3-VM enforced-path testbed (App1 – Mininet VM (r1) – App2) described in the paper.
 
-현재는 논문 PDF만 반영되어 있으며, 코드는 추후 정리해 추가할 예정입니다.
+## Contents
+
+| File | Description |
+|------|--------------|
+| [`vm-network-setup.md`](./vm-network-setup.md) | VirtualBox adapter setup, IP addressing, and routing for App1/App2/Mininet VM |
+| [`slides/`](./slides) | Original build-log slides (`mininet-connectivity-verification.pptx`, `...-summary.pptx`) — includes the actual OVS/Mininet Python script screenshots (`setup_mininet.sh`, `mn_env.py`) not yet transcribed into text below |
+
+## Not Yet Included
+
+- **Actual `setup_mininet.sh` and `mn_env.py` source files** — the slides only show these as screenshots, not as copyable text. If you still have the files, add them here directly (they'll be far more useful than screenshots).
+- **traceroute/ping verification scripts** used to produce the paper's Fig. 2/3 results.

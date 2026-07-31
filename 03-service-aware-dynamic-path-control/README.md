@@ -1,41 +1,39 @@
-# SDN 기반 백홀 네트워크에서의 서비스 인지형 동적 경로 제어 구현
+# Implementation of Service-Aware Dynamic Path Control in SDN-based Backhaul Networks
 
-**Implementation of Service-Aware Dynamic Path Control in SDN-based Backhaul Networks**
+- **Authors**: Daehyeon Nam\*, Eungsu Kim, Hyojun Jo, Subin Moon, Hyeongjun Jeon, Jaewook Lee (corresponding author)
+- **Affiliation**: Department of Information and Communication Engineering, Pukyong National University
+- **Venue**: Undergraduate Paper Competition (Summer) / KICS
+- **Funding**: NRF Korea Grant funded by MSIT (No. RS-2025-00558169)
 
-- **저자**: 남대현\*, 김응수, 조효준, 문수빈, 전형준, 이재욱 (교신저자)
-- **소속**: 국립부경대학교 정보통신공학전공
-- **학회/대회**: 학부논문경진대회 (하계) / KICS
-- **지원**: 2025년도 정부(과학기술정보통신부) 재원, 한국연구재단 지원 (No. RS-2025-00558169)
+## Overview
 
-## 개요
+Extends the testbed built in [Paper 2 (Winter)](../02-6g-sdn-transport-core-integration) with a dynamic path control system that differentiates traffic handling by service type. Uses tcpdump/BPF to detect SYN packets' destination port to identify services, then dynamically installs OpenFlow flow rules on ONOS.
 
-[2편(동계)](../02-6g-sdn-transport-core-integration)에서 구축한 테스트베드를 확장하여, 서비스 유형에 따라 트래픽을 차등 처리하는 동적 경로 제어 시스템을 구현했습니다. tcpdump/BPF로 SYN 패킷의 목적지 포트를 감지해 서비스를 식별하고, ONOS에 OpenFlow 플로우 룰을 동적으로 설치합니다.
+## System Architecture (Monitor → Decide → Control)
 
-## 시스템 구조 (감시 → 판단 → 제어)
+1. **Monitor**: Captures only SYN packets with a BPF filter on the Core VM's ogstun interface, classifying traffic as VIP (port 5000) or regular by destination port
+2. **Decide**: Determines the optimal path based on ONOS REST API statistics — VIP traffic always gets the shortest path (s2, priority 65000); regular traffic adaptively reroutes to the bypass path (s3) once VIP is detected
+3. **Control**: ONOS installs flow rules within tens of milliseconds via FLOW_MOD messages
 
-1. **감시**: Core VM ogstun 인터페이스에서 BPF 필터로 SYN 패킷만 캡처, 목적지 포트로 VIP(포트 5000)/일반 트래픽 분류
-2. **판단**: ONOS REST API 통계 기반으로 최적 경로 결정 — VIP는 항상 최단 경로(s2, 우선순위 65000), 일반 트래픽은 VIP 감지 시 우회 경로(s3)로 적응
-3. **제어**: ONOS가 FLOW_MOD 메시지로 수십 ms 내 플로우 룰 반영
+## Key Technique: Seamless (Make-Before-Break) Path Switching
 
-## 핵심 기술: 무중단(Make-Before-Break) 경로 전환
+When VIP traffic appears, a 4-step process switches paths with no packet loss, completing in about 200ms:
+1. Install a new flow rule (priority 60000) on the new path (s3) first
+2. Wait 100ms and confirm FLOW_MOD propagation
+3. Delete the existing flow (priority 50000) on the old path (s2)
+4. Refresh the OVS kernel cache
 
-VIP 트래픽 등장 시 4단계로 경로를 전환하여 패킷 손실 없이 약 200ms 이내에 완료:
-1. 신규 경로(s3)에 우선순위 60000 플로우 룰 선(先) 설치
-2. 100ms 대기 후 FLOW_MOD 전파 확인
-3. 기존 경로(s2) 우선순위 50000 플로우 삭제
-4. OVS 커널 캐시 갱신
+## Key Results
 
-## 핵심 결과
+- Verified complete path separation: VIP traffic is immediately steered to s2 (shortest path), and regular traffic automatically switches to s3 (bypass path) once VIP is detected
+- Across a 3-phase experiment (regular traffic only → VIP appears → migration completes), confirmed the switch succeeds with no packet loss or connection drops
+- Demonstrated that service-priority-based differentiated path control is achievable purely in software, with no need for additional physical infrastructure
 
-- VIP 트래픽은 s2(최단 경로)로 즉시 유도, 일반 트래픽은 VIP 감지 후 s3(우회 경로)로 자동 전환되는 완전한 경로 분리 검증
-- 3단계 시나리오 실험(일반 트래픽만 → VIP 등장 → Migration 완료)에서 패킷 손실/연결 끊김 없이 전환 성공 확인
-- 서비스 중요도에 따른 차등 경로 제어를 물리적 인프라 증설 없이 소프트웨어만으로 구현 가능함을 입증
+## Future Work
 
-## 향후 연구
+Real-time congestion-based multi-path load balancing, GTP-U QFI-based service classification, and ML-based predictive control — this line continues in [Paper 4 (ICT)](../04-llm-smart-factory-seamless-path-control) with an LLM natural language interface.
 
-실시간 혼잡도 기반 다중 경로 로드 밸런싱, GTP-U QFI 기반 서비스 분류, 머신러닝 기반 예측 제어 — 이후 [4편(ICT)](../04-llm-smart-factory-seamless-path-control)에서 LLM 자연어 인터페이스로 확장됩니다.
+## Files
 
-## 파일
-
-- [`paper/paper.pdf`](./paper/paper.pdf) — 논문 원문
-- [`figures/`](./figures) — 실험 환경 구성도, RTT 결과 그래프, 경로 이동 로그 등
+- [`paper/paper.pdf`](./paper/paper.pdf) — original paper
+- [`figures/`](./figures) — experimental setup diagram, RTT results graph, path-switch logs, etc.

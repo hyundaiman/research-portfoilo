@@ -1,9 +1,8 @@
-# 코드 (추가 예정)
+# Code (to be added)
 
-이 폴더에는 이 논문의 실제 구현 코드가 들어갑니다. 예:
-- Open5GS / UERANSIM 설정 파일
-- ONOS 앱 / OpenFlow 플로우 룰 설치 스크립트
-- Mininet 토폴로지 정의 스크립트
-- (4편의 경우) LLM 에이전트 프롬프트 및 연동 코드
+This folder will hold the implementation code for this paper, e.g.:
+- LLM prompt design and Groq API integration script
+- Priority-based greedy scheduling logic
+- Seamless (Make-Before-Break) migration script
 
-현재는 논문 PDF만 반영되어 있으며, 코드는 추후 정리해 추가할 예정입니다.
+Currently only the paper PDF is included; code will be organized and added later.

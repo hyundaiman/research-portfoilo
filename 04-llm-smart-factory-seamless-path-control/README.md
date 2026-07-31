@@ -1,39 +1,37 @@
-# SDN 기반 스마트 팩토리 네트워크에서 LLM 자연어 인터페이스를 활용한 무중단 경로 제어 구현
+# Implementation of Seamless Path Control Using LLM Natural Language Interface in SDN-based Smart Factory Networks
 
-**Implementation of Seamless Path Control Using LLM Natural Language Interface in SDN-based Smart Factory Networks**
+- **Authors**: Daehyeon Nam\*, Eungsu Kim, Hyojun Jo, Subin Moon, Jaewook Lee (corresponding author)
+- **Affiliation**: Dept. of Information and Communication Engineering, Pukyong National University
+- **Venue**: 2026 KIEE ICT Undergraduate Paper Competition (June 29)
+- **Funding**: NRF Korea Grant funded by MSIT (No. RS-2025-00558169)
 
-- **저자**: 남대현\*, 김응수, 조효준, 문수빈, 이재욱 (교신저자)
-- **소속**: 부경대학교 정보통신공학과
-- **학회/대회**: 2026 대한임베디드공학회 ICT 대학생 논문경진대회 (6/29)
-- **지원**: 2025년도 정부(과학기술정보통신부) 재원, 한국연구재단 지원 (No. RS-2025-00558169)
+## Overview
 
-## 개요
+Extends [Paper 3 (Summer)](../03-service-aware-dynamic-path-control)'s service-aware seamless path control with an LLM natural language interface, letting non-expert users control SDN network path policy in a smart factory using plain-language commands.
 
-[3편(하계)](../03-service-aware-dynamic-path-control)의 서비스 인지형 무중단 경로 제어에 LLM 자연어 인터페이스를 결합, 비전문 사용자도 자연어 명령만으로 스마트 팩토리 SDN 네트워크의 경로 정책을 제어할 수 있도록 확장한 시스템입니다.
+## System Architecture (3 Layers)
 
-## 시스템 구조 (3계층)
+1. **LLM Agent**: Llama 3.1 8B via Groq API — analyzes the user's natural language command plus real-time network state to output an operating mode (production/qc/night) as JSON; applied after user approval
+2. **SDN Control Plane**: priority-based greedy scheduling — if latency requirement < 5ms, allocate to the low-latency path (s2) first; if ≥ 5ms, allocate to the high-bandwidth path (s4) first; falls back to s3 if bandwidth is insufficient
+3. **Data Plane**: Mininet-based 5-switch, 3-path radial topology (s1 → {s2,s3,s4} → s5)
 
-1. **LLM 에이전트**: Groq API 기반 Llama 3.1 8B — 사용자 자연어 명령 + 실시간 네트워크 상태를 분석해 운영 모드(production/qc/night)를 JSON으로 출력, 사용자 승인 후 적용
-2. **SDN 제어 평면**: 우선순위 기반 그리디 스케줄링 — 지연 요구 5ms 미만이면 저지연 경로(s2)부터, 5ms 이상이면 고대역폭 경로(s4)부터 배분, 대역폭 부족 시 s3로 우회
-3. **데이터 평면**: Mininet 기반 5-switch 3-path 방사형 토폴로지 (s1 → {s2,s3,s4} → s5)
+## Operating Modes
 
-## 운영 모드
+- **production**: prioritizes low-latency AGV/robot control (s2)
+- **qc**: prioritizes high-bandwidth vision inspection (s4)
+- **night**: minimal night-time operation
 
-- **production**: AGV/로봇 저지연 제어 우선 (s2)
-- **qc**: 비전검사 고대역폭 우선 (s4)
-- **night**: 야간 최소 운영
+## Key Technique: Seamless Path Switching
 
-## 핵심 기술: 무중단 경로 전환
+Installs a new flow rule at priority 60000 on the new path first, then deletes the old rule after a 200ms wait — while both rules coexist, traffic continues without interruption.
 
-신규 경로에 우선순위 60000 플로우 룰을 먼저 설치하고 200ms 대기 후 기존 룰을 삭제하는 방식으로, 두 룰이 공존하는 구간에서 트래픽 단절 없이 전환.
+## Key Results
 
-## 핵심 결과
+- Confirmed via real-time bandwidth measurement that, after applying production mode, AGV (~10Mbps), robot (~15Mbps), vision (~40Mbps), and IoT (~5Mbps) traffic were stably redistributed close to their required bandwidths
+- Verified with tcpdump measurements that during the production → qc mode switch, AGV traffic moved from s2 to s4 while robot traffic continued uninterrupted on s2
+- Confirmed no packet loss throughout all 3 operating-mode transitions
 
-- production 모드 적용 후 AGV(~10Mbps)/로봇(~15Mbps)/비전(~40Mbps)/IoT(~5Mbps) 트래픽이 요구 대역폭에 근접한 값으로 안정적으로 재배분됨을 실시간 대역폭 측정으로 확인
-- production → qc 모드 전환 시 AGV 트래픽이 s2→s4로 이동하는 동안 Robot 트래픽은 s2에서 끊김 없이 지속되는 것을 tcpdump 실측값으로 검증
-- 3가지 운영 모드 전환 전 구간에서 패킷 손실 없이 트래픽이 지속적으로 전달됨을 확인
+## Files
 
-## 파일
-
-- [`paper/paper.pdf`](./paper/paper.pdf) — 논문 원문
-- [`figures/`](./figures) — 네트워크 토폴로지, 시스템 출력 화면, 대역폭 측정 결과, 무중단 전환 검증 그래프
+- [`paper/paper.pdf`](./paper/paper.pdf) — original paper
+- [`figures/`](./figures) — network topology, system output screens, bandwidth measurement results, seamless-switch verification graphs
